@@ -1,7 +1,7 @@
 node_modules
 **/node_modules/
-.env
 docker-compose.extra.yml
+docker-compose.override.yml
 dist
 pnpm-lock.yaml
 bun.lock
@@ -96,6 +96,68 @@ package-lock.json
 .agents/
 .agents
 .agent/
+
+# -----------------------------------------------------------------------------
+# Secrets, credentials, keys, tokens, and personal data (local only)
+# -----------------------------------------------------------------------------
+.env
+.env.*
+*.env
+!openclaw.podman.env
+!.env.example
+!**/.env.example
+openclaw.podman.env.local
+
+# OpenClaw state dir if copied or symlinked into the workspace
+.openclaw/
+
+# TLS, code signing, and secrets-on-disk patterns
+*.pem
+*.p12
+*.pfx
+*.cer
+*.crt
+AuthKey_*.p8
+*.asc
+**/secrets.yaml
+**/secrets.yml
+
+# Android / tooling paths that often include home directory or local keys
+apps/android/local.properties
+**/*.keystore
+**/*.jks
+
+# Generic credential and OAuth token filenames
+**/credentials.json
+**/secrets.json
+**/client_secret*.json
+**/token.json
+**/.credentials.json
+
+# SSH keys if ever placed in the repo tree
+id_rsa
+id_rsa.pub
+id_ed25519
+id_ed25519.pub
+id_ed25519_sk
+id_ed25519_sk.pub
+
+# Cloud CLI material if mirrored under the project
+.aws/credentials
+.aws/*.pem
+
+# npm auth overrides (root .npmrc is tracked for allow-build-scripts only)
+.npmrc.local
+
+# Playwright / browser exported auth (cookies, bearer tokens)
+**/.auth/
+
+# Personal / PII notes beyond IDENTITY.md and USER.md (already ignored above)
+PRIVATE.md
+PRIVATE-*.md
+*.private.md
+**/contacts*.csv
+**/address-book*.csv
 
 # Local iOS signing overrides
 apps/ios/LocalSigning.xcconfig
